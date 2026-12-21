@@ -1,2 +1,0 @@
-Golden Career Android build trigger v1.0.1
-Build: razorpay-compose-fix

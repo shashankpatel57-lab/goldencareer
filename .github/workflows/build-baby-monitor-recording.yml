@@ -1,0 +1,33 @@
+name: Build Baby Monitor 3.1
+on:
+  push:
+    branches: [ baby-monitor-recording-build ]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.10.2'
+      - name: Build and verify APK
+        run: |
+          gradle :app:assembleRelease --stacktrace
+          mkdir -p /tmp/delivery
+          APK=app/build/outputs/apk/release/app-release.apk
+          unzip -t "$APK"
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/35.* | sort -V | tail -1)
+          "$BT/apksigner" verify --verbose --print-certs "$APK"
+          cp "$APK" /tmp/delivery/BabyMonitor_Private_v3.1.0.apk
+          cd /tmp/delivery
+          sha256sum BabyMonitor_Private_v3.1.0.apk > BabyMonitor_Private_v3.1.0.apk.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BabyMonitor-Private-v3.1.0
+          path: /tmp/delivery/*
+          if-no-files-found: error

@@ -1,0 +1,9 @@
+<resources>
+    <color name="bg">#F5F7FB</color>
+    <color name="ink">#182133</color>
+    <color name="muted">#67738A</color>
+    <color name="brand">#6C63FF</color>
+    <color name="brand_dark">#5048DC</color>
+    <color name="success">#15A875</color>
+    <color name="danger">#E5484D</color>
+</resources>

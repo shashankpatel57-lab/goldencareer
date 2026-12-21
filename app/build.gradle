@@ -1,0 +1,29 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'com.babymonitor.privateapp'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.babymonitor.privateapp'
+        minSdk 26
+        targetSdk 35
+        versionCode 4
+        versionName '3.1.0'
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.debug
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'io.github.webrtc-sdk:android:137.7151.03'
+}
